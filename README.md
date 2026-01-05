@@ -18,6 +18,7 @@ A Python program that converts SQL CREATE TABLE statements to Mermaid Entity Rel
   - FOREIGN KEY constraints with relationship rendering
 - Supports schema prefixes (e.g., `public.books`, `auth.users`)
 - Generates clean Mermaid ERD syntax with proper relationships
+- Output includes Mermaid light theme configuration by default
 
 ## Requirements
 
@@ -71,6 +72,14 @@ You can also use named arguments:
 python main.py --input input.sql --output diagram.mermaid
 ```
 
+### Light Mode
+
+Include Mermaid light theme configuration in the output:
+
+```bash
+python main.py input.sql output.mermaid --light-mode
+```
+
 ### Help
 
 View all available options:
@@ -104,7 +113,17 @@ CREATE TABLE public.chapters (
 
 ### Output Mermaid ERD (`output.mermaid`)
 
+**Without light mode** (default):
 ```mermaid
+erDiagram
+```
+
+**With light mode** (`--light-mode` flag):
+```mermaid
+---
+config:
+  theme: mc
+---
 erDiagram
     books {
         id uuid

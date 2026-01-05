@@ -14,19 +14,28 @@ class MermaidGenerator:
     def __init__(self):
         self.tables: List[Table] = []
 
-    def generate(self, tables: List[Table]) -> str:
+    def generate(self, tables: List[Table], light_mode: bool = False) -> str:
         """
         Generate Mermaid ERD syntax from a list of tables.
 
         Args:
             tables: List of Table objects
+            light_mode: Whether to include Mermaid light theme configuration
 
         Returns:
             Mermaid ERD syntax as string
         """
         self.tables = tables
 
-        lines = ["erDiagram"]
+        lines = []
+        if light_mode:
+            lines.extend([
+                "---",
+                "config:",
+                "  theme: mc",
+                "---"
+            ])
+        lines.append("erDiagram")
 
         # Generate table definitions
         for table in tables:
@@ -177,18 +186,19 @@ class MermaidGenerator:
         return fk_count > 1
 
 
-def generate_mermaid(tables: List[Table]) -> str:
+def generate_mermaid(tables: List[Table], light_mode: bool = False) -> str:
     """
     Generate Mermaid ERD syntax from a list of tables.
 
     Args:
         tables: List of Table objects
+        light_mode: Whether to include Mermaid light theme configuration
 
     Returns:
         Mermaid ERD syntax as string
     """
     generator = MermaidGenerator()
-    return generator.generate(tables)
+    return generator.generate(tables, light_mode=light_mode)
 
 
 def render_table(table: Table) -> str:

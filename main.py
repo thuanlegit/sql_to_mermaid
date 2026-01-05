@@ -49,6 +49,12 @@ Examples:
         help='Output Mermaid file path (alternative positional argument)'
     )
 
+    parser.add_argument(
+        '--light-mode',
+        action='store_true',
+        help='Include Mermaid light theme configuration in output'
+    )
+
     args = parser.parse_args()
 
     # Determine input file
@@ -83,7 +89,7 @@ Examples:
             print(f"Found {len(tables)} table(s)")
 
         # Generate Mermaid ERD
-        mermaid_content = generate_mermaid(tables)
+        mermaid_content = generate_mermaid(tables, light_mode=args.light_mode)
 
         # Write output file
         output_path = Path(output_file)
